@@ -41,9 +41,9 @@ R1（週次ダイジェスト）を動かすまでの手順。eito が手動で�
 
 ## 2. Claude Code 側でやること（`/schedule`）
 
-`routines/weekly-digest.md` の「ルーティンプロンプト本文」を、`/schedule` でリモートルーティンとして登録する。
+`routines/daily-digest.md` の「ルーティンプロンプト本文」を、`/schedule` でリモートルーティンとして登録する。
 
-- スケジュール: `0 0 * * 1`（UTC）= 毎週月曜 9:00 JST
+- スケジュール: `0 0 * * *`（UTC）= 毎朝 9:00 JST（毎日）
 - モデル: sonnet-4-6
 - シークレット: `SLACK_WEBHOOK_URL`（手順 1a の URL）
 - ペルソナ本文（persona/samochan.md の声・守ること）をプロンプトに埋め込む
@@ -63,10 +63,10 @@ funding-radar と同様、**いきなり本番登録せず**、まず1回テス�
 
 | # | 項目 | 結果 | メモ |
 |---|------|------|------|
-| ① | Slack Webhook POST | 未検証 | |
-| ② | vault clone/read | 未検証 | |
-| ③ | lexis MCP headless | 未検証 | |
-| ④ | Web 裏取り | 未検証 | |
+| ① | Slack Webhook POST | ✅ 2026-06-04 | ローカルから curl POST → HTTP 200 / `ok`。Lexis ch に着弾確認 |
+| ② | vault clone/read | 未検証 | 私有リポ。ヘッドレスは GitHub PAT をルーティンシークレットに要する見込み |
+| ③ | lexis MCP headless | 未検証 | 落ちたら R1 は vault 読みのみで成立させ Lexis 分は R2 へ |
+| ④ | Web 裏取り | ✅（先例） | funding-radar で実績あり |
 
 → ① と ② が両方 ✅ になって初めて、R1 をクラウドで完結できる。
 → もし ② がどうしてもヘッドレスで無理なら、フォールバックとして「ローカル launchd で週1実行（Mac が起きている時）」に切り替える。
