@@ -36,8 +36,9 @@ eito の関心に合う「eito がまだ知らない外部の新着情報」を�
 ### 手順
 
 1. **関心の推定（内部を読む）**
-   - Obsidian vault（`github.com/eito1011-JP/work`, branch `main`）を読む。`git log --since="3 days ago" --name-only` で直近の変更ノートを特定 → 重点ディレクトリ `02 Projects/`（特に Lexis）, `03 Knowledge/`, `04 Sources/`, `05 Drafts/` を読み、いまの関心トピックを抽出。
-   - Lexis（lexis MCP）の直近の文書・変更提案・決定も読み、関心に加える。
+   - Obsidian vault（`github.com/eito1011-JP/work`, branch `main`）を読む。クラウドルーティンでは vault リポを `sources` に checkout 済み（PAT 不要・GitHub 連携で clone）。`git log --since="3 days ago" --name-only` で直近の変更ノートを特定 → 重点ディレクトリ `02 Projects/`（特に Lexis）, `03 Knowledge/`, `04 Sources/`, `05 Drafts/` を読み、いまの関心トピックを抽出。
+   - **★プライバシー（厳守）**: vault は「関心トピックの推定」にのみ使う。vault の内容そのものを引用・暴露しない。**面接・個人の金銭/資金繰り・プライベートな話題は、共有チャンネルに出すダイジェストの題材にしない**（小笠原さんも見る）。Lexis・技術・プロダクト・常設トピック寄りの関心を拾う。vault が読めなければスキップし常設トピック＋Web で組む。
+   - Lexis（lexis MCP が使えれば）の直近の文書・変更提案・決定も読み、関心に加える。
    - 上記に「常設トピック」を足して、その日に探す観点リストを作る。
    - ※ vault は push 済みコミットのみ読める（未コミットは対象外）。
 
