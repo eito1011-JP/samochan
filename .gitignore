@@ -1,0 +1,9 @@
+# シークレットは絶対にコミットしない
+.env
+.env.*
+*secret*
+*webhook*url*
+secrets/
+
+# OS
+.DS_Store
