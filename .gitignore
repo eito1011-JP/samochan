@@ -5,5 +5,8 @@
 *webhook*url*
 secrets/
 
+# 依存
+node_modules/
+
 # OS
 .DS_Store
