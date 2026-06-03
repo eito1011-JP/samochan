@@ -1,0 +1,13 @@
+{
+  "name": "samochan-slack-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "R2: @サモちゃん に応答する Socket Mode bot（ローカル Claude Code 連携）",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node --env-file=.env app.js"
+  },
+  "dependencies": {
+    "@slack/bolt": "^4.2.0"
+  }
+}

@@ -32,8 +32,8 @@ GOROman の [nullevi03](https://github.com/GOROman/nullevi03)（ナルエビち�
 
 | | リリース | 内容 | 土台 |
 |---|---------|------|------|
-| **R1** | 毎日ダイジェスト | 上記。Slack に一方向投稿 | クラウド `/schedule` ルーティン |
-| R2 | Slack 会話エージェント | `@サモちゃん` に応答。eito が PC を開いている間だけ稼働でよい | ローカル Claude Code（常駐不要） |
+| **R1** ✅稼働 | 毎日ダイジェスト | 毎朝9:07 JST に Slack へ一方向投稿 | クラウド `/schedule` ルーティン |
+| **R2** 🚧scaffold | Slack 会話エージェント | `@サモちゃん` に応答。PC を開いている間だけ稼働でよい。聴く人で出し分け（本人=vault可 / 他者=Lexis・Webのみ）。頭は当面 Claude Code（サブスク）、将来コスト次第で Mac mini＋ローカルLLMに逃がせる | ローカル Claude Code（[bot/](bot/)） |
 | R3 | X 広報ペルソナ | X の下書き生成 → eito 承認 → 投稿。Lexis 広報もここ | 要検討 |
 
 ## 構成
@@ -44,12 +44,17 @@ samochan/
 ├── SETUP.md                   # 手動セットアップ手順 + ヘッドレス検証チェックリスト
 ├── persona/
 │   └── samochan.md            # サモちゃんの人格（声・守ること）の正本
-└── routines/
-    └── daily-digest.md        # R1 ルーティンのプロンプト正本
+├── routines/
+│   └── daily-digest.md        # R1 ルーティンのプロンプト正本
+└── bot/                       # R2 会話 bot（Socket Mode + ローカル Claude Code）
+    ├── app.js
+    ├── package.json
+    └── README.md
 ```
 
 ## 関連
 
 - ペルソナ: [persona/samochan.md](persona/samochan.md)
 - R1 ルーティン: [routines/daily-digest.md](routines/daily-digest.md)
+- R2 会話 bot: [bot/README.md](bot/README.md)
 - 参考（ナルエビちゃん）: https://github.com/GOROman/nullevi03
