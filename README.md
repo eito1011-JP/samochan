@@ -34,7 +34,7 @@ GOROman の [nullevi03](https://github.com/GOROman/nullevi03)（ナルエビち�
 |---|---------|------|------|
 | **R1** ✅稼働 | 毎日ダイジェスト | 毎朝9:07 JST に Slack へ一方向投稿 | クラウド `/schedule` ルーティン |
 | **R2** 🚧scaffold | Slack 会話エージェント | `@サモちゃん` に応答。PC を開いている間だけ稼働でよい。聴く人で出し分け（本人=vault可 / 他者=Lexis・Webのみ）。頭は当面 Claude Code（サブスク）、将来コスト次第で Mac mini＋ローカルLLMに逃がせる | ローカル Claude Code（[bot/](bot/)） |
-| R3 | X 広報ペルソナ | X の下書き生成 → eito 承認 → 投稿。Lexis 広報もここ | 要検討 |
+| **R3** 🚧scaffold | X 広報ペルソナ | `@サモちゃん` に X 下書きを頼む → eito が「投稿して」で承認 → X API で投稿（本人のみ・明示承認）。Lexis 広報。R2 bot に統合 | ローカル bot（[bot/](bot/)） + X API |
 
 ## 構成
 

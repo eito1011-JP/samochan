@@ -8,6 +8,7 @@
     "start": "node --env-file=.env app.js"
   },
   "dependencies": {
-    "@slack/bolt": "^4.2.0"
+    "@slack/bolt": "^4.2.0",
+    "twitter-api-v2": "^1.18.2"
   }
 }
