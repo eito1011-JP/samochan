@@ -1,60 +1,77 @@
-# サモちゃん ☃️
+<p align="center">
+  <img src="assets/samochan.png" alt="サモちゃん" width="220">
+</p>
 
-eito 専用の AI 秘書。サモエドの擬人化の女の子。
-（ナルエビちゃん = エビの擬人化と同じ発想で、こちらは犬＝サモエドの擬人化）
+<h1 align="center">サモちゃん ☃️</h1>
 
-GOROman の [nullevi03](https://github.com/GOROman/nullevi03)（ナルエビちゃん三世）と同じく、**専用の AI サービスは作らない**。Claude Code 本体＋ペルソナ＋ルーティン＋ MCP/スキルで秘書を成立させる。このリポジトリはその「正本」を git 管理するためのもの。
+<p align="center">
+  専用の AI サービスを作らない。<br>
+  <b>Claude Code ＋ 人格 ＋ 習慣（ルーティン）</b>だけで成立させる AI 秘書。
+</p>
 
-## いま動いているもの（R1）
+<p align="center"><i>An AI secretary built without a dedicated app — just Claude Code, a persona, and a few routines.</i></p>
 
-**毎日ダイジェスト（外部レーダー型 / Life is beautiful 風）**
+---
 
-毎朝、サモちゃんが eito の Obsidian と Lexis を読んで関心を推定し（＋常設の広いトピック）、それに合う外部の新着情報を裏取りして集め、中島聡「週刊 Life is beautiful」のように「なぜ重要か」を解説して、Slack の Lexis チャンネルに投稿する。
+サモちゃんは、サモエド（犬）の擬人化の女の子をペルソナにした **AI 秘書**です。
+
+新しいアプリやサーバーを立てるのではなく、**Claude Code 本体 ＋ 人格定義 ＋ 定期実行ルーティン ＋ MCP/スキル**を組み合わせるだけで秘書として動きます。AI コーディングエージェントに「人格」と「習慣」を与えれば、それがそのまま秘書になる——というのがこのリポジトリで試していることです。
+
+GOROman さんの [nullevi03](https://github.com/GOROman/nullevi03)（エビの擬人化「ナルエビちゃん」）と同じ発想で、あちらがエビなら、こちらは犬。
+
+> 📝 これは作者個人用の構成を公開した**実例**です。そのまま動かす完成パッケージではなく、「自分用の AI 秘書をどう組み立てるか」の参考としてどうぞ。中身（人格・ルーティン・bot）を自分用に書き換えて使うことを想定しています。
+
+## できること
+
+### ☀️ 毎日ダイジェスト ｜ 稼働中
+
+毎朝、あなたの関心に合う「まだ知らない外部の新着情報」を集め、ニュースを並べるだけでなく **「なぜ重要か・ちょっと先の視点」** を一言添えて Slack に届けます（中島聡「週刊 Life is beautiful」のイメージ）。
+
+- **PC に依存しない** — クラウドの定期実行（`/schedule`）で毎朝動く
+- **関心は動的に推定** — 固定のキーワードリストではなく、あなたのノートの最新の話題から毎回拾い直す
+- **裏取りしてから話す** — 一次情報で確認できた事実だけを載せる。推測の数値・日付は出さない
+
+### 💬 Slack 会話 ｜ 開発中
+
+`@サモちゃん` と話しかけると、ローカルの Claude Code がサモちゃんの人格で応答します。読み取り専用で、**相手によって参照範囲を出し分け**（本人＝個人ノートも参照可 / 他の人＝公開情報のみ）。
+
+### 📣 X 投稿の下書き ｜ 開発中
+
+`@サモちゃん 下書き作って` → 内容を確認 → **「投稿して」と承認したものだけ** X に投稿します。自分から勝手に公開はしません。
+
+## 仕組み（毎日ダイジェスト）
 
 ```
-[毎朝 9:00 JST / 毎日 / クラウドの /schedule ルーティン]
+[毎朝 9:00 JST ｜ クラウドの /schedule ルーティン]
         │
-        ├─ ① Obsidian vault を git clone/pull して直近の更新ノートを読む
-        │     → 関心トピックを抽出（＋常設トピックを足す）
-        ├─ ② Lexis（MCP）の直近の動きを読む → 関心に加える
+        ├─ ① 自分のノート（Obsidian / Lexis）の直近の更新を読む
+        │        → いま関心のあるトピックを推定
         │
-        ├─ ③ 関心トピックで Web 検索 → 直近24-48hの新着を一次情報で裏取り
-        │     （前日送ったものは繰り返さない）
+        ├─ ② 関心トピックで Web 検索 → 直近 24〜48h の新着を一次情報で裏取り
+        │        （前日に送った話題は繰り返さない）
         │
-        └─ ④ 「なぜ重要か」を解説 → サモちゃんの声で整形 → Slack に POST
+        └─ ③ 「なぜ重要か」を解説 → サモちゃんの声に整えて Slack へ投稿
 ```
 
-- Mac の電源には依存しない（クラウド実行）
-- 配信は一方向（まずは読んでもらうだけ。メンション応答は R2）
-- 関心スコープ: Obsidian/Lexis を最優先に、DevOps・AIロボティクス・AI×医療/創薬・ラグジュアリー×AI（アジア版LVMH 構想）・テック全般まで（詳細は routine 参照）
+## セットアップ
 
-## ロードマップ
+- 毎日ダイジェスト（クラウド定期実行）… [SETUP.md](SETUP.md)
+- Slack 会話 ／ X 投稿 bot（ローカル実行）… [bot/README.md](bot/README.md)
 
-| | リリース | 内容 | 土台 |
-|---|---------|------|------|
-| **R1** ✅稼働 | 毎日ダイジェスト | 毎朝9:07 JST に Slack へ一方向投稿 | クラウド `/schedule` ルーティン |
-| **R2** 🚧scaffold | Slack 会話エージェント | `@サモちゃん` に応答。PC を開いている間だけ稼働でよい。聴く人で出し分け（本人=vault可 / 他者=Lexis・Webのみ）。頭は当面 Claude Code（サブスク）、将来コスト次第で Mac mini＋ローカルLLMに逃がせる | ローカル Claude Code（[bot/](bot/)） |
-| **R3** 🚧scaffold | X 広報ペルソナ | `@サモちゃん` に X 下書きを頼む → eito が「投稿して」で承認 → X API で投稿（本人のみ・明示承認）。Lexis 広報。R2 bot に統合 | ローカル bot（[bot/](bot/)） + X API |
-
-## 構成
+## リポジトリ構成
 
 ```
 samochan/
-├── README.md                  # これ
-├── SETUP.md                   # 手動セットアップ手順 + ヘッドレス検証チェックリスト
 ├── persona/
-│   └── samochan.md            # サモちゃんの人格（声・守ること）の正本
+│   └── samochan.md       # 人格（声・守ること）の正本。全機能がここの声を使う
 ├── routines/
-│   └── daily-digest.md        # R1 ルーティンのプロンプト正本
-└── bot/                       # R2 会話 bot（Socket Mode + ローカル Claude Code）
-    ├── app.js
-    ├── package.json
-    └── README.md
+│   └── daily-digest.md   # 毎日ダイジェストのプロンプト正本
+├── bot/                  # Slack 会話 ＋ X 投稿 bot（Socket Mode + ローカル Claude Code）
+└── SETUP.md              # セットアップ手順
 ```
 
-## 関連
+人格やルーティンを差し替えれば、自分専用の秘書として組み替えられます。まずは [`persona/samochan.md`](persona/samochan.md) と [`routines/daily-digest.md`](routines/daily-digest.md) を覗いてみてください。
 
-- ペルソナ: [persona/samochan.md](persona/samochan.md)
-- R1 ルーティン: [routines/daily-digest.md](routines/daily-digest.md)
-- R2 会話 bot: [bot/README.md](bot/README.md)
-- 参考（ナルエビちゃん）: https://github.com/GOROman/nullevi03
+## 元ネタ・参考
+
+- [nullevi03 / ナルエビちゃん](https://github.com/GOROman/nullevi03)（GOROman）— 「専用 AI サービスを作らない秘書」の発想の元

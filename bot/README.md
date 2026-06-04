@@ -25,10 +25,22 @@ R1 の webhook で作ったアプリにそのまま足してよい。
 
 ### 2. 環境変数
 
-```bash
-cd bot
-cp .env.example .env
-# .env を編集して xoxb- / xapp- / 自分の Slack メンバーID を入れる
+`bot/.env` を作り、以下を自分の値に置き換える（`.env` は `.gitignore` 済み）:
+
+```dotenv
+# Slack（会話 bot に必須）
+SLACK_BOT_TOKEN=xoxb-your-bot-token      # OAuth & Permissions の Bot Token
+SLACK_APP_TOKEN=xapp-your-app-token      # Socket Mode の App-Level Token
+EITO_SLACK_USER_ID=U00000000000          # 「本人」として vault 読み取りを許可する Slack メンバーID
+
+# vault（任意: 本人質問時に --add-dir で読ませる個人ノートのパス。未設定可）
+VAULT_DIR=
+
+# X / Twitter（R3 で X 投稿を使う場合のみ。未設定でも会話は動く）
+X_API_KEY=your-x-api-key
+X_API_SECRET=your-x-api-secret
+X_ACCESS_TOKEN=your-x-access-token
+X_ACCESS_SECRET=your-x-access-secret
 ```
 
 ### 3. 起動
